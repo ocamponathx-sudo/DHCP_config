@@ -19,21 +19,21 @@ wr
 
 !@Management#
  interface GigabitEthernet0/0
- ip address 10.87.40.21 255.255.255.0
+ ip address 192.168.40.2 255.255.255.0
  no shutdown
 End
 Wr
 
 !@Router#
 ! Exclude IPs that won’t be given to clients
-ip dhcp excluded-address 10.87.40.1 10.87.40.36
+ip dhcp excluded-address 192.168.40.1 192.168.40.40
 
 !Create DHCP pool
 ip dhcp pool POOLDHCP
- network 10.87.40.0 255.255.255.0
- default-router 10.87.40.1
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
  domain-name JAPAN.GDS.PANASONIC.COM
- dns-server 133.184.1.120
+ dns-server 8.8.8.8
 Lease 0 16
 End
 Wr
@@ -42,6 +42,6 @@ Wr
 en
 Config t
 Interface Vlan 1 !<--This can be Vlan1 , Vlan10 with different subnet.
-ip helper-address 10.87.40.21 !<--I use this for DHCP relay, this will forwards clients broadcast request for IP address.
+ip helper-address 192.168.40.2 !<--I use this for DHCP relay, this will forwards clients broadcast request for IP address.
 End
 wr
