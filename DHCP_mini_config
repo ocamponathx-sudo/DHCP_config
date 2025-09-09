@@ -1,0 +1,47 @@
+!@Router#
+!#Configure the username and password
+conf t
+ hostname DHCP_STR
+ enable secret cisco
+ service password-encryption
+ no logging console
+ no ip domain-lookup
+ line cons 0
+  password cisco
+  login
+  exec-timeout 0 5
+ line vty 0 14
+  password cisco
+  login
+  exec-timeout 0 5
+End
+wr
+
+!@Management#
+ interface GigabitEthernet0/0
+ ip address 10.87.40.21 255.255.255.0
+ no shutdown
+End
+Wr
+
+!@Router#
+! Exclude IPs that won’t be given to clients
+ip dhcp excluded-address 10.87.40.1 10.87.40.36
+
+!Create DHCP pool
+ip dhcp pool POOLDHCP
+ network 10.87.40.0 255.255.255.0
+ default-router 10.87.40.1
+ domain-name JAPAN.GDS.PANASONIC.COM
+ dns-server 133.184.1.120
+Lease 0 16
+End
+Wr
+
+!@Core Layer3 Switch
+en
+Config t
+Interface Vlan 1 !<--This can be Vlan1 , Vlan10 with different subnet.
+ip helper-address 10.87.40.21 !<--I use this for DHCP relay, this will forwards clients broadcast request for IP address.
+End
+wr
